@@ -1,101 +1,85 @@
 "use client";
 
-import Navbar from "@/components/navigation/Navbar";
+import Navbar, { SectionRefs } from "@/components/navigation/Navbar";
 import Particles from "@/components/Particles";
 import About from "@/components/sections/About";
 import Contact from "@/components/sections/Contact";
 import Introduction from "@/components/sections/Introduction";
 import Projects from "@/components/sections/Projects";
 import Skills from "@/components/sections/Skills";
+import { useSectionScroll } from "@/hooks/useSectionScroll";
+import { MotionConfig } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 export default function Home() {
-  // Refs for sections
-  const homeRef = useRef<HTMLDivElement | null>(null);
-  const aboutRef = useRef<HTMLDivElement | null>(null);
-  const skillsRef = useRef<HTMLDivElement | null>(null);
-  const projectsRef = useRef<HTMLDivElement | null>(null);
-  const contactRef = useRef<HTMLDivElement | null>(null);
-
-  const refs = {
-    home: homeRef,
-    about: aboutRef,
-    skills: skillsRef,
-    projects: projectsRef,
-    contact: contactRef,
+  const refs: SectionRefs = {
+    home: useRef<HTMLDivElement>(null),
+    about: useRef<HTMLDivElement>(null),
+    skills: useRef<HTMLDivElement>(null),
+    projects: useRef<HTMLDivElement>(null),
+    contact: useRef<HTMLDivElement>(null),
   };
 
-  // ObserverAdd commentMore actions
+  const sectionKeys = Object.keys(refs) as (keyof SectionRefs)[];
+  const { scrollToIndex } = useSectionScroll(Object.values(refs));
+
   const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
+    // A section is "active" when it crosses the middle band of the viewport.
+    // This works regardless of how tall the section is.
     const observer = new IntersectionObserver(
       (entries) => {
-        const visibleEntry = entries.find((entry) => entry.isIntersecting);
-        if (visibleEntry) {
-          const sectionId = visibleEntry.target.getAttribute("data-section");
-          if (sectionId) {
-            setActiveSection(sectionId);
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("data-section");
+            if (id) setActiveSection(id);
           }
         }
       },
-      {
-        threshold: 0.5, // fire when 50% of section is visible
-      }
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
     );
 
-    Object.entries(refs).forEach(([key, ref]) => {
-      if (ref.current) {
-        ref.current.setAttribute("data-section", key); // tag the DOM node
-        observer.observe(ref.current);
-      }
-    });
+    const nodes = Object.entries(refs)
+      .map(([key, ref]) => {
+        ref.current?.setAttribute("data-section", key);
+        return ref.current;
+      })
+      .filter((node): node is HTMLDivElement => !!node);
 
-    return () => {
-      Object.values(refs).forEach((ref) => {
-        if (ref.current) {
-          observer.unobserve(ref.current);
-        }
-      });
-    };
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
-    <div>
-      {/* Particles Background */}
+    <MotionConfig reducedMotion="user">
       <Particles />
+      <Navbar
+        refs={refs}
+        activeSection={activeSection}
+        onNavigate={(key) => scrollToIndex(sectionKeys.indexOf(key))}
+      />
 
-      {/* Navigation */}
-      <Navbar refs={refs} activeSection={activeSection} />
-
-      {/* Introduction/First Screen */}
-      <div ref={homeRef}>
-        <Introduction
-          scrollToAbout={() =>
-            aboutRef.current?.scrollIntoView({ behavior: "smooth" })
-          }
-        />
-      </div>
-
-      {/* About Section */}
-      <div ref={aboutRef}>
-        <About />
-      </div>
-
-      {/* Skills Section */}
-      <div ref={skillsRef}>
-        <Skills />
-      </div>
-
-      {/* Projects Section */}
-      <div ref={projectsRef}>
-        <Projects />
-      </div>
-
-      {/* Contact Section */}
-      <div ref={contactRef}>
-        <Contact />
-      </div>
-    </div>
+      <main>
+        <div ref={refs.home}>
+          <Introduction
+            scrollToAbout={() => scrollToIndex(sectionKeys.indexOf("about"))}
+          />
+        </div>
+        <div ref={refs.about}>
+          <About />
+        </div>
+        <div ref={refs.skills}>
+          <Skills />
+        </div>
+        <div ref={refs.projects}>
+          <Projects />
+        </div>
+        <div ref={refs.contact}>
+          <Contact />
+        </div>
+      </main>
+    </MotionConfig>
   );
 }

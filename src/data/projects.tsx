@@ -2,6 +2,34 @@ import { Database, ExternalLink, Github, Languages, Tv } from "lucide-react";
 
 export const projects = [
   {
+    title: "Yoru",
+    thumbnail: "https://i.ibb.co/SwZzwpNB/yoru-taupe-vercel-app.jpg",
+    tech: [
+      "Next.js",
+      "Tailwind CSS",
+      "TypeScript",
+      "Clerk",
+      "Supabase",
+      "AniList API",
+      "Vercel",
+    ],
+    description:
+      "Yoru is a modern anime discovery and streaming platform built with Next.js, Tailwind CSS, and TypeScript. Users can discover anime, explore trending and popular titles, search for their favourite series, and browse detailed anime pages featuring descriptions, ratings, genres, episodes, and metadata. The platform integrates anime data APIs and an extension-based video source system, allowing users to access supported embedded video providers and switch between available streaming sources. With a responsive interface, and secure authentication through Clerk, Yoru delivers a streamlined anime browsing and watching experience. Supabase provides backend data management, while Vercel handles deployment.",
+    icon: <Tv className="w-6 h-6" />,
+    link: [
+      {
+        link: "https://yoru-taupe.vercel.app/",
+        caption: "View Project",
+        logo: <ExternalLink className="w-5 h-5 mr-3" />,
+      },
+      {
+        link: "https://github.com/MonwarK/Yoru",
+        caption: "GitHub Repo",
+        logo: <Github className="w-5 h-5 mr-3" />,
+      },
+    ],
+  },
+  {
     title: "CineWave",
     thumbnail: "https://i.ibb.co/pvF61R3Y/cinewave-thumbnail.jpg",
     tech: [

@@ -1,50 +1,62 @@
-import React from "react";
-import { containerVariants, itemVariants } from "../animations/motionVariants";
 import { motion } from "motion/react";
+import {
+  containerVariants,
+  itemVariants,
+  springSoft,
+} from "../animations/motionVariants";
 
 export default function Contact() {
   return (
     <motion.section
-      className="min-h-screen py-20 relative z-10 flex items-center"
+      className="min-h-dvh pt-28 pb-16 relative z-10 flex items-center"
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: false, amount: 0.3 }}
+      viewport={{ once: true, amount: 0.3 }}
     >
-      <div className="max-w-4xl mx-auto px-6 text-center">
-        <motion.h2
-          className="text-5xl font-bold mb-8 bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent"
+      <div className="max-w-3xl mx-auto px-6 text-center">
+        <motion.p
+          className="font-mono text-sm tracking-widest text-cyan-400/80 mb-4"
           variants={itemVariants}
         >
-          Let's Connect
+          04 — What&apos;s next?
+        </motion.p>
+
+        <motion.h2
+          className="text-5xl md:text-6xl font-bold tracking-tight mb-6 text-gradient w-fit mx-auto pb-1"
+          variants={itemVariants}
+        >
+          Let&apos;s Connect
         </motion.h2>
 
         <motion.p
-          className="text-xl text-gray-300 mb-12"
+          className="text-lg md:text-xl text-gray-400 mb-12 leading-relaxed"
           variants={itemVariants}
         >
-          Ready to bring your next project to life? Let's discuss how we can
-          work together.
+          Ready to bring your next project to life? Let&apos;s discuss how we
+          can work together.
         </motion.p>
 
         <motion.div
-          className="flex justify-center space-x-8"
+          className="flex flex-col sm:flex-row justify-center gap-4"
           variants={itemVariants}
         >
           <motion.a
             href="mailto:monwar259@gmail.com"
-            className="px-8 py-4 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full text-white font-semibold hover:shadow-lg hover:shadow-cyan-400/25 transition-shadow"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            className="px-8 py-4 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full text-white font-semibold shadow-lg shadow-cyan-500/20 hover:shadow-cyan-400/40 transition-shadow duration-500"
+            whileHover={{ y: -3, scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            transition={springSoft}
           >
             Send Email
           </motion.a>
 
           <motion.a
             href="#"
-            className="px-8 py-4 border border-cyan-400 rounded-full text-cyan-400 font-semibold hover:bg-cyan-400 hover:text-gray-900 transition-colors"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            className="px-8 py-4 border border-white/15 rounded-full text-gray-200 font-semibold hover:border-cyan-400/60 hover:text-white hover:bg-white/5 transition-colors duration-300"
+            whileHover={{ y: -3, scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            transition={springSoft}
           >
             Download CV
           </motion.a>
