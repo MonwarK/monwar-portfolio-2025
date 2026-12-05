@@ -1,4 +1,4 @@
-import { RefObject, useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { animate, AnimationPlaybackControls } from "motion/react";
 
 const EASE = [0.65, 0, 0.35, 1] as const;
@@ -18,16 +18,16 @@ const EDGE = 2;
  * scroll through it normally first, and the next gesture after reaching its
  * edge moves to the neighbouring section.
  */
-export function useSectionScroll(
-  sections: RefObject<HTMLElement | null>[]
-) {
+export function useSectionScroll(ids: readonly string[]) {
   const animating = useRef(false);
   const controls = useRef<AnimationPlaybackControls | null>(null);
 
   const getEls = useCallback(
-    () => sections.map((r) => r.current).filter(Boolean) as HTMLElement[],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
+    () =>
+      ids
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => !!el),
+    [ids]
   );
 
   const topOf = (el: HTMLElement) =>

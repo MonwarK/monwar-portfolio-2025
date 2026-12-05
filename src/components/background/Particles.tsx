@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef } from "react";
 import {
   motion,
@@ -5,7 +7,7 @@ import {
   useReducedMotion,
   useSpring,
 } from "motion/react";
-import type { Particle } from "../../types/Particle";
+import type { Particle } from "@/types/Particle";
 
 const LINK_DISTANCE = 120;
 const MOUSE_RADIUS = 150;

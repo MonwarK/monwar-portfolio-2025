@@ -45,3 +45,19 @@ export const popVariants: Variants = {
     transition: { duration: 0.6, ease: easeOut },
   },
 };
+
+export const heroNameVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 40,
+    letterSpacing: "0.15em",
+    filter: "blur(14px)",
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    letterSpacing: "-0.025em",
+    filter: "blur(0px)",
+    transition: { duration: 1.4, ease: easeOut },
+  },
+};

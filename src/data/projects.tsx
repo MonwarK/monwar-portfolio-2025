@@ -1,6 +1,7 @@
+import type { Project } from "@/types/Project";
 import { Database, ExternalLink, Github, Languages, Tv } from "lucide-react";
 
-export const projects = [
+export const projects: Project[] = [
   {
     title: "Yoru",
     thumbnail: "https://i.ibb.co/SwZzwpNB/yoru-taupe-vercel-app.jpg",

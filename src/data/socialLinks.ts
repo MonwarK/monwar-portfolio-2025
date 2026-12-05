@@ -1,6 +1,8 @@
 import { Github, Linkedin, Mail } from "lucide-react";
 
-export const socialIcons = [
+import type { SocialLink } from "@/types/SocialLink";
+
+export const socialIcons: SocialLink[] = [
   {
     name: "GitHub",
     icon: Github,

@@ -1,5 +1,7 @@
+"use client";
+
 import { motion } from "motion/react";
-import { easeOut, itemVariants } from "./animations/motionVariants";
+import { easeOut, itemVariants } from "@/lib/motion";
 
 interface Props {
   index: string;

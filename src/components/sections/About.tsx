@@ -1,13 +1,15 @@
-import { motion } from "motion/react";
-import { itemVariants } from "../animations/motionVariants";
-import Section from "../Section";
-import SectionHeading from "../SectionHeading";
+import Reveal from "@/components/ui/Reveal";
+import Section from "@/components/ui/Section";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const paragraphs = [
   <>
     Hi, I&apos;m Monwar — a Software Developer with a strong interest in
-    building <span className="text-white">sleek, performant web and mobile
-    applications</span>.
+    building{" "}
+    <span className="text-white">
+      sleek, performant web and mobile applications
+    </span>
+    .
   </>,
   <>
     I recently completed my BSc in Computer Science with Software Development
@@ -27,14 +29,14 @@ const paragraphs = [
 
 export default function About() {
   return (
-    <Section>
+    <Section id="about">
       <SectionHeading index="01" title="About Me" />
 
       <div className="max-w-3xl space-y-6 text-gray-400 text-lg md:text-xl leading-relaxed">
         {paragraphs.map((p, i) => (
-          <motion.p key={i} variants={itemVariants}>
+          <Reveal key={i} as="p">
             {p}
-          </motion.p>
+          </Reveal>
         ))}
       </div>
     </Section>

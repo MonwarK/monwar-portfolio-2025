@@ -1,4 +1,6 @@
-export const skills = [
+import type { SkillCategory } from "@/types/Skill";
+
+export const skills: SkillCategory[] = [
   {
     name: "Frontend",
     skills: [
